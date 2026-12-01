@@ -768,8 +768,12 @@ classDiagram
         +findByEmailContaining(domain)
     }
     class SimpleJpaRepository~T, ID~ {
-        <<Implementación Runtime / Proxy>>
+        <<Implementación base>>
         -EntityManager entityManager
+        +save(entity)
+        +findById(id)
+        +findAll()
+        +deleteById(id)
     }
 
     Repository <|-- CrudRepository
@@ -777,7 +781,7 @@ classDiagram
     PagingAndSortingRepository <|-- JpaRepository
     JpaRepository <|-- StudentRepository
     JpaRepository <|.. SimpleJpaRepository
-    StudentRepository <|.. SimpleJpaRepository : Generado dinámicamente
+    StudentRepository ..> SimpleJpaRepository : Proxy utiliza como implementación base
 ```
 
 ---
