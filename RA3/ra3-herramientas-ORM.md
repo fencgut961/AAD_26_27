@@ -784,6 +784,22 @@ classDiagram
     StudentRepository ..> SimpleJpaRepository : Proxy utiliza como implementación base
 ```
 
+- **Repository:** punto de partida de los repositorios de Spring Data.
+- **CrudRepository:** proporciona las operaciones básicas para guardar, buscar y eliminar.
+- **PagingAndSortingRepository:** añade opciones para paginar y ordenar resultados.
+- **JpaRepository:** añade operaciones específicas de JPA.
+- **StudentRepository:** es nuestro repositorio. Aquí indicamos qué operaciones queremos utilizar y podemos añadir búsquedas propias, sin programar su implementación.
+- **SimpleJpaRepository:** es la clase que contiene el código que ejecuta las operaciones habituales del repositorio.
+
+**¿Cómo funciona?**
+
+1. Nosotros creamos la interfaz `StudentRepository` y declaramos los métodos que necesitamos.
+2. Spring Data JPA genera automáticamente un **proxy** que permite utilizar esos métodos sin implementar la interfaz manualmente.
+3. Cuando llamamos a un método heredado, como `save()` o `findById()`, el proxy utiliza `SimpleJpaRepository`, que contiene su implementación.
+4. Si llamamos a un método personalizado, como `findByName()`, Spring Data JPA genera y ejecuta la consulta correspondiente.
+
+**En definitiva:** nosotros definimos qué operaciones necesitamos y Spring Data JPA se encarga de proporcionar cómo ejecutarlas.
+
 ---
 
 ### 4.2 De `JdbcTemplate` a `JpaRepository`: Simplificación del Código
