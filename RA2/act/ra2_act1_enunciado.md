@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS producto (
 CREATE TABLE IF NOT EXISTS venta (
     id_venta SERIAL PRIMARY KEY,
     id_tienda INT NOT NULL REFERENCES tienda(id_tienda) ON DELETE CASCADE,
-    fecha_venta TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_venta TIMESTAMP,
     total NUMERIC(12, 2) NOT NULL CHECK (total >= 0)
 );
 
